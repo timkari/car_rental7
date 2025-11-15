@@ -1,8 +1,10 @@
+// lib/features/cars/containers/cars_container.dart
 import 'package:flutter/material.dart';
 import '../../bookings/models/booking_model.dart';
 import '../models/car_model.dart';
 import 'package:car_rental_app/features/bookings/screens/booking_form_screen.dart';
 import 'package:car_rental_app/shared/widgets/car_row.dart';
+import 'package:car_rental_app/features/cars/screens/cars_gallery_screen.dart';
 
 enum AppScreen { carsList, bookingForm, bookings }
 
@@ -41,6 +43,12 @@ class _CarsContainerState extends State<CarsContainer> {
       _bookings.add(booking);
       _currentScreen = AppScreen.carsList;
     });
+  }
+
+  void _openGallery() {
+    Navigator.of(context).push(
+      MaterialPageRoute(builder: (_) => const CarsGalleryScreen()),
+    );
   }
 
   @override
@@ -90,8 +98,9 @@ class _CarsContainerState extends State<CarsContainer> {
             return ListTile(
               title: Text(car.name),
               subtitle: Text(
-                  'From: ${booking.startDate.toIso8601String().split("T")[0]} '
-                      'To: ${booking.endDate.toIso8601String().split("T")[0]}'),
+                'From: ${booking.startDate.toIso8601String().split("T")[0]} '
+                    'To: ${booking.endDate.toIso8601String().split("T")[0]}',
+              ),
             );
           },
         );
@@ -100,11 +109,20 @@ class _CarsContainerState extends State<CarsContainer> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_currentScreen == AppScreen.carsList
-            ? 'Available Cars'
-            : _currentScreen == AppScreen.bookings
-            ? 'My Bookings'
-            : 'Booking Form'),
+        title: Text(
+          _currentScreen == AppScreen.carsList
+              ? 'Available Cars'
+              : _currentScreen == AppScreen.bookings
+              ? 'My Bookings'
+              : 'Booking Form',
+        ),
+        actions: [
+          IconButton(
+            tooltip: 'Gallery',
+            icon: const Icon(Icons.photo_library_outlined),
+            onPressed: _openGallery,
+          ),
+        ],
       ),
       body: body,
       floatingActionButton: _currentScreen == AppScreen.carsList
